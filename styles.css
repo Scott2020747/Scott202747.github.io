@@ -24,6 +24,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  box-shadow: none;
 }
 
 html {
@@ -311,6 +312,8 @@ img.brand__logo {
   border: 1px solid var(--navy);
   border-radius: var(--radius-card);
   padding: 1.45rem;
+  box-shadow: none;
+  outline: none;
 }
 
 .panel__card h3 {
@@ -331,6 +334,8 @@ img.brand__logo {
   background-color: var(--navy-mid);
   border-color: var(--navy-mid);
   color: #ffffff;
+  box-shadow: none;
+  outline: none;
 }
 
 .quicklinks {
@@ -431,6 +436,7 @@ img.brand__logo {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 1.55rem;
+  box-shadow: none;
 }
 
 .card:hover {
@@ -460,6 +466,8 @@ img.brand__logo {
   border: 1px solid var(--navy);
   border-radius: var(--radius-card);
   padding: 1.3rem;
+  box-shadow: none;
+  outline: none;
 }
 
 .mini h3 {
@@ -472,6 +480,13 @@ img.brand__logo {
   margin: 0;
   font-size: 0.89rem;
   color: rgba(255, 255, 255, 0.84);
+}
+
+.panel__card,
+.panel__card--accent,
+.mini {
+  box-shadow: none;
+  filter: none;
 }
 
 .checklist,
