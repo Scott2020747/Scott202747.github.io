@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#102b4c" />
   <meta name="description" content="Ohr Computing & Software Systems — Illuminating Digital Solutions. Enterprise computing systems and bespoke ERP software for airports, banks, and large organisations." />
+  <meta name="author" content="Ohr Computing & Software Systems" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ohr Computing & Software Systems | Illuminating Digital Solutions" />
+  <meta property="og:description" content="Enterprise computing systems and bespoke ERP software engineered for mission-critical scale." />
+  <meta property="og:image" content="assets/Ohr%20logo.jpg" />
+
   <title>Ohr Computing &amp; Software Systems | Illuminating Digital Solutions</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+
+  <link rel="preload" href="assets/Ohr%20logo.jpg" as="image" />
   <link rel="icon" href="assets/Ohr%20logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Bar -->
+  <!-- ===================== HEADER ===================== -->
   <header class="header">
     <div class="container header__inner">
       <a class="brand" href="#top" aria-label="Ohr Computing and Software Systems home">
@@ -18,19 +28,18 @@
           <img
             src="assets/Ohr%20logo.jpg"
             alt="Ohr Computing and Software Systems logo"
-            width="72"
-            height="72"
             class="brand__logo"
+            decoding="async"
           />
         </span>
         <span class="brand__text">
           <span class="brand__name">Ohr Computing &amp; Software Systems</span>
-          <span class="brand__tag">Illuminating Digital Solutions • Enterprise &amp; ERP</span>
+          <span class="brand__tag">Illuminating Digital Solutions</span>
         </span>
       </a>
 
       <nav class="nav" aria-label="Main navigation">
-        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
         <div class="nav__links" id="navLinks">
@@ -44,20 +53,26 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <main id="top">
+    <!-- ===================== HERO ===================== -->
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="pill"><span class="pill__spark" aria-hidden="true">✦</span> Illuminating Digital Solutions • Australia &amp; Pacific</p>
-          <h1>Enterprise computing systems and software engineered for mission-critical scale.</h1>
+          <p class="pill"><span class="pill__spark" aria-hidden="true">✦</span> Illuminating Digital Solutions</p>
+          <h1>
+            Enterprise computing and
+            <span class="accent">bespoke ERP</span>
+            engineered for mission-critical scale.
+          </h1>
           <p class="hero__lead">
-            We design, supply, and integrate high-performance computing hardware packages for large organisations — and build bespoke ERP software solutions tailored to your operations.
+            We design, supply, and integrate high-performance computing hardware packages for large
+            organisations — and build tailored ERP software aligned to the way your teams actually work.
           </p>
           <div class="hero__cta">
             <a class="btn" href="#contact">Request a consultation</a>
             <a class="btn btn--ghost" href="#solutions">Explore solutions</a>
           </div>
+
           <div class="trust">
             <div class="trust__item">
               <span class="trust__kpi">End-to-end</span>
@@ -74,37 +89,33 @@
           </div>
         </div>
 
-        <div class="hero__panel" aria-label="Highlights">
-          <div class="panel__card">
-            <h3>What we deliver</h3>
-            <ul class="checklist">
-              <li>Enterprise compute &amp; server packages</li>
-              <li>Storage, backup, and DR readiness</li>
-              <li>Network &amp; security integration</li>
-              <li>Bespoke ERP systems &amp; portals</li>
-              <li>Deployment, training &amp; ongoing support</li>
-            </ul>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="spark-orbit">
+            <span class="spark">✦</span>
           </div>
-          <div class="panel__card panel__card--accent">
-            <h3>Fast navigation</h3>
-            <div class="quicklinks">
-              <a href="#industries">Industries we serve</a>
-              <a href="#process">How we work</a>
-              <a href="#contact">Get a quote</a>
-            </div>
-          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="proof">
+          <span class="proof__label">Trusted across</span>
+          <strong>Airports</strong>
+          <strong>Banking</strong>
+          <strong>Government</strong>
+          <strong>Logistics</strong>
         </div>
       </div>
     </section>
 
-    <!-- Solutions -->
+    <!-- ===================== SOLUTIONS ===================== -->
     <section id="solutions" class="section">
       <div class="container">
         <div class="section__head">
           <span class="eyebrow">Capabilities</span>
           <h2>Solutions</h2>
           <p>
-            Choose complete packaged delivery or modular services. We can supply hardware, integrate systems, and build bespoke software — or partner with your existing teams.
+            Choose complete packaged delivery or modular services. We can supply hardware, integrate
+            systems, and build bespoke software — or partner with your existing teams.
           </p>
         </div>
 
@@ -112,7 +123,8 @@
           <article class="card">
             <h3>Enterprise Computing Packages</h3>
             <p>
-              Servers, workstations, virtualisation-ready stacks, endpoint fleet rollouts, and secure configurations designed for high uptime environments.
+              Servers, workstations, virtualisation-ready stacks, endpoint fleet rollouts, and secure
+              configurations designed for high-uptime environments.
             </p>
             <ul class="bullets">
               <li>Architecture &amp; sizing</li>
@@ -124,7 +136,8 @@
           <article class="card">
             <h3>Systems Integration &amp; Infrastructure</h3>
             <p>
-              Networking, identity, access control, monitoring, backup/DR, and documentation for operational continuity.
+              Networking, identity, access control, monitoring, backup/DR, and documentation for
+              operational continuity.
             </p>
             <ul class="bullets">
               <li>Network &amp; security integration</li>
@@ -136,7 +149,8 @@
           <article class="card">
             <h3>Bespoke ERP &amp; Business Software</h3>
             <p>
-              Tailored ERP software, workflow automation, dashboards, and reporting systems aligned to your processes.
+              Tailored ERP software, workflow automation, dashboards, and reporting systems aligned
+              to your processes.
             </p>
             <ul class="bullets">
               <li>Requirements → build → training</li>
@@ -148,7 +162,7 @@
       </div>
     </section>
 
-    <!-- Industries -->
+    <!-- ===================== INDUSTRIES ===================== -->
     <section id="industries" class="section section--alt">
       <div class="container">
         <div class="section__head">
@@ -178,7 +192,7 @@
       </div>
     </section>
 
-    <!-- Process -->
+    <!-- ===================== PROCESS ===================== -->
     <section id="process" class="section">
       <div class="container">
         <div class="section__head">
@@ -220,17 +234,19 @@
       </div>
     </section>
 
-    <!-- About -->
+    <!-- ===================== ABOUT ===================== -->
     <section id="about" class="section section--alt">
       <div class="container about">
         <div>
           <span class="eyebrow">Who We Are</span>
           <h2>About Ohr</h2>
           <p>
-            Ohr Computing &amp; Software Systems specialises in enterprise computing and tailored business software. We deliver practical, operationally-sound solutions designed to be maintained and expanded over time.
+            Ohr Computing &amp; Software Systems specialises in enterprise computing and tailored
+            business software. We deliver practical, operationally-sound solutions designed to be
+            maintained and expanded over time.
           </p>
           <p class="muted">
-            Illuminating Digital Solutions through dependable infrastructure and precision-built software.
+            <em>Illuminating Digital Solutions</em> through dependable infrastructure and precision-built software.
           </p>
         </div>
         <div class="card card--tight">
@@ -246,13 +262,13 @@
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- ===================== CONTACT ===================== -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section__head">
           <span class="eyebrow">Get Started</span>
           <h2>Contact</h2>
-          <p>Tell us what you’re building. We’ll respond with next steps and options.</p>
+          <p>Tell us what you're building. We'll respond with next steps and options.</p>
         </div>
 
         <div class="contact">
@@ -262,16 +278,16 @@
               <div class="form__row">
                 <label>
                   Name
-                  <input required name="name" placeholder="Your name" />
+                  <input required name="name" placeholder="Your name" autocomplete="name" />
                 </label>
                 <label>
                   Company
-                  <input name="company" placeholder="Company name" />
+                  <input name="company" placeholder="Company name" autocomplete="organization" />
                 </label>
               </div>
               <label>
                 Email
-                <input required type="email" name="email" placeholder="you@company.com" />
+                <input required type="email" name="email" placeholder="you@company.com" autocomplete="email" />
               </label>
               <label>
                 What do you need?
@@ -281,13 +297,22 @@
             </form>
           </div>
 
-          <div class="card card--tight">
+          <div class="card card--tight contact__info">
             <h3>Direct</h3>
-            <p class="muted">Contact Us</p>
+            <p class="muted">Contact us directly</p>
             <div class="direct">
-              <div><span class="direct__k">Email</span><span class="direct__v">contact@Ohrcs.com</span></div>
-              <div><span class="direct__k">Phone</span><span class="direct__v">+61 0494030969</span></div>
-              <div><span class="direct__k">Location</span><span class="direct__v">Brisbane, Australia</span></div>
+              <div>
+                <span class="direct__k">Email</span>
+                <a class="direct__v" href="mailto:contact@Ohrcs.com">contact@Ohrcs.com</a>
+              </div>
+              <div>
+                <span class="direct__k">Phone</span>
+                <a class="direct__v" href="tel:+610494030969">+61 0494 030 969</a>
+              </div>
+              <div>
+                <span class="direct__k">Location</span>
+                <span class="direct__v">Brisbane, Australia</span>
+              </div>
             </div>
             <hr class="sep" />
             <h3>What to include</h3>
@@ -295,53 +320,59 @@
               <li>Industry (airport, banking, etc.)</li>
               <li>Scope (hardware package / ERP / both)</li>
               <li>Timeline and constraints</li>
-              <li>Security/compliance needs</li>
+              <li>Security / compliance needs</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer__main">
-        <div class="footer__identity">
-          <a class="footer__brand" href="#top" aria-label="Ohr Computing and Software Systems home">
-            <img
-              src="assets/Ohr%20logo.jpg"
-              alt="Ohr Computing &amp; Software Systems"
-              width="72"
-              height="72"
-              class="footer__logo"
-            />
-            <span class="footer__brand-copy">
-              <strong>Ohr Computing &amp; Software Systems</strong>
-              <span>Illuminating Digital Solutions</span>
-            </span>
-          </a>
-          <p class="footer__statement">Dependable infrastructure. Precision-built software. Technology designed around the way your organisation works.</p>
-        </div>
-        <div class="footer__column">
-          <h3>Explore</h3>
-          <a href="#solutions">Solutions</a>
-          <a href="#industries">Industries</a>
-          <a href="#process">Our approach</a>
-          <a href="#about">About Ohr</a>
-        </div>
-        <div class="footer__column">
-          <h3>Get in touch</h3>
-          <a href="mailto:contact@Ohrcs.com">contact@Ohrcs.com</a>
-          <a href="tel:+610494030969">+61 0494030969</a>
-          <a href="#contact">Request a consultation</a>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </div>
-      <div class="container footer__bottom">
-        <p>© <span id="year"></span> Ohr Computing &amp; Software Systems. All rights reserved.</p>
-        <span>Australia &amp; Pacific</span>
-      </div>
-    </footer>
   </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__main">
+      <div class="footer__identity">
+        <a class="footer__brand" href="#top" aria-label="Ohr Computing and Software Systems home">
+          <img
+            src="assets/Ohr%20logo.jpg"
+            alt="Ohr Computing &amp; Software Systems"
+            class="footer__logo"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="footer__brand-copy">
+            <strong>Ohr Computing &amp; Software Systems</strong>
+            <span>Illuminating Digital Solutions</span>
+          </span>
+        </a>
+        <p class="footer__statement">
+          Dependable infrastructure. Precision-built software.
+          Technology designed around the way your organisation works.
+        </p>
+      </div>
+
+      <div class="footer__column">
+        <h3>Explore</h3>
+        <a href="#solutions">Solutions</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Our approach</a>
+        <a href="#about">About Ohr</a>
+      </div>
+
+      <div class="footer__column">
+        <h3>Get in touch</h3>
+        <a href="mailto:contact@Ohrcs.com">contact@Ohrcs.com</a>
+        <a href="tel:+610494030969">+61 0494 030 969</a>
+        <a href="#contact">Request a consultation</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Ohr Computing &amp; Software Systems. All rights reserved.</p>
+      <span>Australia &amp; Pacific</span>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
