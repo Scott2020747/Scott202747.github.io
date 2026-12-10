@@ -1,742 +1,315 @@
-/* =========================================================
-   Ohr Computing & Software Systems — White & Logo Theme
-   ========================================================= */
-
-:root {
-  --navy: #0b2138;
-  --navy-mid: #133252;
-  --gold: #e59524;
-  --gold-hover: #c97d14;
-  --gold-tint: #fff8ec;
-  --gold-border: #f3d299;
-
-  --bg: #ffffff;
-  --bg-alt: #ffffff;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-
-  --text: #0b2138;
-  --text-muted: #475569;
-
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 4px 16px rgba(11, 33, 56, 0.05);
-  --shadow-hover: 0 10px 24px rgba(11, 33, 56, 0.09);
-  --container: 1140px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: #ffffff;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-  background-color: #ffffff;
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-main,
-section,
-header,
-footer {
-  background-color: #ffffff;
-}
-
-a {
-  color: var(--navy);
-  text-decoration: none;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.container {
-  width: min(100% - 2rem, var(--container));
-  margin-inline: auto;
-}
-
-/* =========================================================
-   Header & Compact Logo
-   ========================================================= */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background-color: #ffffff;
-  border-bottom: 1px solid var(--border);
-}
-
-.header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 68px;
-  padding-block: 0.45rem;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.brand__logo {
-  display: block;
-  width: 44px;
-  height: 44px;
-  max-width: 44px;
-  max-height: 44px;
-  flex: 0 0 44px;
-  object-fit: contain;
-  border-radius: 6px;
-  background-color: #ffffff;
-}
-
-.brand__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.brand__name {
-  font-weight: 700;
-  font-size: 0.98rem;
-  color: var(--navy);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.brand__tag {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-/* Navigation */
-.nav__links {
-  display: flex;
-  align-items: center;
-  gap: 1.35rem;
-}
-
-.nav__links a:not(.btn) {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--navy);
-  white-space: nowrap;
-}
-
-.nav__links a:not(.btn):hover {
-  color: var(--gold-hover);
-}
-
-.nav__toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 38px;
-  height: 38px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  padding: 8px;
-}
-
-.nav__toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--navy);
-  border-radius: 2px;
-}
-
-/* =========================================================
-   Buttons
-   ========================================================= */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.72rem 1.3rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.92rem;
-  background-color: var(--gold);
-  color: var(--navy);
-  border: 1px solid var(--gold);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn:hover {
-  background-color: var(--gold-hover);
-  border-color: var(--gold-hover);
-  color: #ffffff;
-}
-
-.btn--small {
-  padding: 0.48rem 0.95rem;
-  font-size: 0.86rem;
-}
-
-.btn--ghost {
-  background-color: #ffffff;
-  color: var(--navy);
-  border: 1.5px solid var(--navy);
-}
-
-.btn--ghost:hover {
-  background-color: var(--navy);
-  color: #ffffff;
-  border-color: var(--navy);
-}
-
-/* =========================================================
-   Hero Section (White Background)
-   ========================================================= */
-.hero {
-  background-color: #ffffff;
-  border-bottom: 1px solid var(--border);
-  padding-block: 4rem;
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.9fr;
-  gap: 2.25rem;
-  align-items: start;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 1.15rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--gold-tint);
-  border: 1px solid var(--gold-border);
-  color: var(--navy);
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.pill__spark {
-  color: var(--gold);
-}
-
-.hero h1 {
-  margin: 0 0 1.1rem;
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-  color: var(--navy);
-}
-
-.hero__lead {
-  margin: 0 0 1.75rem;
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  max-width: 60ch;
-}
-
-.hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
-}
-
-.trust {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--border);
-}
-
-.trust__kpi {
-  display: block;
-  font-weight: 700;
-  font-size: 0.98rem;
-  color: var(--navy);
-}
-
-.trust__label {
-  display: block;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-/* Hero Right Panel */
-.hero__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.panel__card {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow);
-}
-
-.panel__card h3 {
-  margin: 0 0 0.9rem;
-  font-size: 1.1rem;
-  color: var(--navy);
-}
-
-.panel__card--accent {
-  background-color: #ffffff;
-  border-color: var(--gold-border);
-  border-top: 3px solid var(--gold);
-}
-
-.quicklinks {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.quicklinks a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.6rem 0.85rem;
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--navy);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.quicklinks a::after {
-  content: "→";
-  color: var(--gold-hover);
-  font-weight: 700;
-}
-
-.quicklinks a:hover {
-  border-color: var(--gold);
-  background-color: var(--gold-tint);
-}
-
-/* =========================================================
-   Sections & Typography
-   ========================================================= */
-.section {
-  background-color: #ffffff;
-  padding-block: 4rem;
-}
-
-.section--alt {
-  background-color: #ffffff;
-  border-block: 1px solid var(--border);
-}
-
-.section__head {
-  max-width: 680px;
-  margin-bottom: 2.25rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold-hover);
-  margin-bottom: 0.35rem;
-}
-
-.section__head h2,
-.about h2 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  color: var(--navy);
-  letter-spacing: -0.015em;
-}
-
-.section__head p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 1rem;
-}
-
-.muted {
-  color: var(--text-muted);
-}
-
-/* =========================================================
-   Grids & Cards
-   ========================================================= */
-.grid {
-  display: grid;
-  gap: 1.4rem;
-}
-
-.grid--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.grid--4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.card {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.6rem;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--gold-border);
-}
-
-.card--tight {
-  padding: 1.4rem;
-}
-
-.card h3 {
-  margin: 0 0 0.65rem;
-  font-size: 1.12rem;
-  color: var(--navy);
-}
-
-.card p {
-  margin: 0 0 0.9rem;
-  color: var(--text-muted);
-  font-size: 0.94rem;
-}
-
-.mini {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius);
-  padding: 1.3rem;
-  box-shadow: var(--shadow);
-}
-
-.mini h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.02rem;
-  color: var(--navy);
-}
-
-.mini p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* Lists */
-.checklist,
-.bullets {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.checklist li,
-.bullets li {
-  position: relative;
-  padding-left: 1.35rem;
-  font-size: 0.92rem;
-  color: var(--text);
-}
-
-.checklist li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--gold-hover);
-  font-weight: 800;
-}
-
-.bullets li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--gold);
-  font-size: 0.8rem;
-}
-
-/* =========================================================
-   Process Steps
-   ========================================================= */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.4rem;
-}
-
-.steps li {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.4rem;
-  box-shadow: var(--shadow);
-}
-
-.steps__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  background-color: var(--gold-tint);
-  border: 1px solid var(--gold-border);
-  color: var(--navy);
-  font-weight: 800;
-  font-size: 0.9rem;
-}
-
-.steps h3 {
-  margin: 0 0 0.3rem;
-  font-size: 1.04rem;
-  color: var(--navy);
-}
-
-.steps p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-/* =========================================================
-   About & Contact
-   ========================================================= */
-.about {
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  gap: 2.25rem;
-  align-items: center;
-}
-
-.contact {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 1.6rem;
-  align-items: start;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-}
-
-.form__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.95rem;
-}
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--navy);
-}
-
-input,
-textarea {
-  width: 100%;
-  padding: 0.68rem 0.85rem;
-  font: inherit;
-  font-size: 0.93rem;
-  color: var(--navy);
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(229, 149, 36, 0.18);
-}
-
-.direct {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  margin-block: 0.9rem;
-}
-
-.direct > div {
-  display: flex;
-  flex-direction: column;
-}
-
-.direct__k {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--gold-hover);
-}
-
-.direct__v {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--navy);
-}
-
-.sep {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 1.15rem 0;
-}
-
-/* =========================================================
-   Footer (White Background)
-   ========================================================= */
-.footer {
-  background-color: #ffffff;
-  color: var(--text-muted);
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer__brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.footer__logo {
-  display: block;
-  width: 40px;
-  height: 40px;
-  max-width: 40px;
-  max-height: 40px;
-  flex: 0 0 40px;
-  object-fit: contain;
-  border-radius: 6px;
-  background-color: #ffffff;
-}
-
-.footer__brand p {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-
-.footer__links {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.footer__links a {
-  color: var(--navy);
-  font-size: 0.88rem;
-  font-weight: 500;
-}
-
-.footer__links a:hover {
-  color: var(--gold-hover);
-}
-
-/* =========================================================
-   Responsive Breakpoints
-   ========================================================= */
-@media (max-width: 960px) {
-  .hero__grid,
-  .about,
-  .contact {
-    grid-template-columns: 1fr;
-  }
-
-  .grid--3,
-  .grid--4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 720px) {
-  .brand__tag {
-    display: none;
-  }
-
-  .nav__toggle {
-    display: flex;
-  }
-
-  .nav__links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1rem 1.25rem;
-    gap: 0.8rem;
-  }
-
-  .nav__links.is-open,
-  .nav__links.open,
-  .nav__links.active {
-    display: flex;
-  }
-
-  .grid--3,
-  .grid--4,
-  .steps,
-  .trust,
-  .form__row {
-    grid-template-columns: 1fr;
-  }
-}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Ohr Computing & Software Systems — Illuminating Digital Solutions. Enterprise computing systems and bespoke ERP software for airports, banks, and large organisations." />
+  <title>Ohr Computing &amp; Software Systems | Illuminating Digital Solutions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/Ohr%20logo.jpg" type="image/jpeg" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Ohr Computing and Software Systems home">
+        <span class="brand__logo-wrap">
+          <img src="assets/Ohr%20logo.jpg" alt="Ohr Computing and Software Systems logo" class="brand__logo" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Ohr Computing &amp; Software Systems</span>
+          <span class="brand__tag">Illuminating Digital Solutions • Enterprise &amp; ERP</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav__links" id="navLinks">
+          <a href="#solutions">Solutions</a>
+          <a href="#industries">Industries</a>
+          <a href="#process">Approach</a>
+          <a href="#about">About</a>
+          <a href="#contact" class="btn btn--small">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="pill"><span class="pill__spark" aria-hidden="true">✦</span> Illuminating Digital Solutions • Australia &amp; Pacific</p>
+          <h1>Enterprise computing systems and software engineered for mission-critical scale.</h1>
+          <p class="hero__lead">
+            We design, supply, and integrate high-performance computing hardware packages for large organisations — and build bespoke ERP software solutions tailored to your operations.
+          </p>
+          <div class="hero__cta">
+            <a class="btn" href="#contact">Request a consultation</a>
+            <a class="btn btn--ghost" href="#solutions">Explore solutions</a>
+          </div>
+          <div class="trust">
+            <div class="trust__item">
+              <span class="trust__kpi">End-to-end</span>
+              <span class="trust__label">design → supply → install → support</span>
+            </div>
+            <div class="trust__item">
+              <span class="trust__kpi">Mission-critical</span>
+              <span class="trust__label">secure, reliable, documented delivery</span>
+            </div>
+            <div class="trust__item">
+              <span class="trust__kpi">Tailored ERP</span>
+              <span class="trust__label">fit-for-purpose workflows &amp; reporting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__panel" aria-label="Highlights">
+          <div class="panel__card">
+            <h3>What we deliver</h3>
+            <ul class="checklist">
+              <li>Enterprise compute &amp; server packages</li>
+              <li>Storage, backup, and DR readiness</li>
+              <li>Network &amp; security integration</li>
+              <li>Bespoke ERP systems &amp; portals</li>
+              <li>Deployment, training &amp; ongoing support</li>
+            </ul>
+          </div>
+          <div class="panel__card panel__card--accent">
+            <h3>Fast navigation</h3>
+            <div class="quicklinks">
+              <a href="#industries">Industries we serve</a>
+              <a href="#process">How we work</a>
+              <a href="#contact">Get a quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Solutions</h2>
+          <p>
+            Choose complete packaged delivery or modular services. We can supply hardware, integrate systems, and build bespoke software — or partner with your existing teams.
+          </p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <h3>Enterprise Computing Packages</h3>
+            <p>
+              Servers, workstations, virtualisation-ready stacks, endpoint fleet rollouts, and secure configurations designed for high uptime environments.
+            </p>
+            <ul class="bullets">
+              <li>Architecture &amp; sizing</li>
+              <li>Procurement &amp; staging</li>
+              <li>Installation &amp; hardening</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Systems Integration &amp; Infrastructure</h3>
+            <p>
+              Networking, identity, access control, monitoring, backup/DR, and documentation for operational continuity.
+            </p>
+            <ul class="bullets">
+              <li>Network &amp; security integration</li>
+              <li>Observability &amp; alerting</li>
+              <li>Backup, DR &amp; compliance readiness</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Bespoke ERP &amp; Business Software</h3>
+            <p>
+              Tailored ERP software, workflow automation, dashboards, and reporting systems aligned to your processes.
+            </p>
+            <ul class="bullets">
+              <li>Requirements → build → training</li>
+              <li>Role-based access &amp; audit trails</li>
+              <li>Integrations (APIs, imports, exports)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section id="industries" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Sectors</span>
+          <h2>Industries we serve</h2>
+          <p>Experience aligned to high availability, security, and operational complexity.</p>
+        </div>
+
+        <div class="grid grid--4">
+          <div class="mini">
+            <h3>Airports &amp; Terminals</h3>
+            <p>Operational systems, secure networks, resilient compute, and uptime-focused deployments.</p>
+          </div>
+          <div class="mini">
+            <h3>Banking &amp; Finance</h3>
+            <p>Security-first infrastructure, controlled change management, and audit-ready documentation.</p>
+          </div>
+          <div class="mini">
+            <h3>Government &amp; Utilities</h3>
+            <p>Reliable systems delivery, asset tracking, reporting, and compliance support.</p>
+          </div>
+          <div class="mini">
+            <h3>Enterprise &amp; Logistics</h3>
+            <p>ERP workflows, inventory, procurement, approvals, and integration with existing platforms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Methodology</span>
+          <h2>Our approach</h2>
+          <p>A clear, low-risk delivery process built for enterprise environments.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <div>
+              <h3>Discovery &amp; Requirements</h3>
+              <p>We map business needs, constraints, timelines, and security requirements.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <div>
+              <h3>Solution Design</h3>
+              <p>Architecture, sizing, BOM, implementation plan, and acceptance criteria.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <div>
+              <h3>Build, Integrate &amp; Deploy</h3>
+              <p>Staging, testing, change windows, rollout, and go-live support.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">04</span>
+            <div>
+              <h3>Train &amp; Support</h3>
+              <p>Handover docs, admin training, and ongoing maintenance options.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section section--alt">
+      <div class="container about">
+        <div>
+          <span class="eyebrow">Who We Are</span>
+          <h2>About Ohr</h2>
+          <p>
+            Ohr Computing &amp; Software Systems specialises in enterprise computing and tailored business software. We deliver practical, operationally-sound solutions designed to be maintained and expanded over time.
+          </p>
+          <p class="muted">
+            Illuminating Digital Solutions through dependable infrastructure and precision-built software.
+          </p>
+        </div>
+        <div class="card card--tight">
+          <h3>Key capabilities</h3>
+          <ul class="checklist">
+            <li>Enterprise architecture &amp; planning</li>
+            <li>Procurement, staging &amp; deployment</li>
+            <li>Secure networks &amp; access control</li>
+            <li>ERP software design &amp; delivery</li>
+            <li>Documentation, training &amp; support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Get Started</span>
+          <h2>Contact</h2>
+          <p>Tell us what you’re building. We’ll respond with next steps and options.</p>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <h3>Request a consultation</h3>
+            <form action="https://formspree.io/f/mkowgnje" method="POST">
+              <div class="form__row">
+                <label>
+                  Name
+                  <input required name="name" placeholder="Your name" />
+                </label>
+                <label>
+                  Company
+                  <input name="company" placeholder="Company name" />
+                </label>
+              </div>
+              <label>
+                Email
+                <input required type="email" name="email" placeholder="you@company.com" />
+              </label>
+              <label>
+                What do you need?
+                <textarea required name="message" rows="5" placeholder="Briefly describe your project, timeline, and any requirements."></textarea>
+              </label>
+              <button class="btn" type="submit">Send enquiry</button>
+            </form>
+          </div>
+
+          <div class="card card--tight">
+            <h3>Direct</h3>
+            <p class="muted">Contact Us</p>
+            <div class="direct">
+              <div><span class="direct__k">Email</span><span class="direct__v">contact@Ohrcs.com</span></div>
+              <div><span class="direct__k">Phone</span><span class="direct__v">+61 0494030969</span></div>
+              <div><span class="direct__k">Location</span><span class="direct__v">Brisbane, Australia</span></div>
+            </div>
+            <hr class="sep" />
+            <h3>What to include</h3>
+            <ul class="bullets">
+              <li>Industry (airport, banking, etc.)</li>
+              <li>Scope (hardware package / ERP / both)</li>
+              <li>Timeline and constraints</li>
+              <li>Security/compliance needs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <img src="assets/Ohr%20logo.jpg" alt="Ohr Computing & Software Systems" class="footer__logo" />
+          <p>© <span id="year"></span> Ohr Computing &amp; Software Systems. All rights reserved.</p>
+        </div>
+        <div class="footer__links">
+          <a href="#top">Back to top</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
