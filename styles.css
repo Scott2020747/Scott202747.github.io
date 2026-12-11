@@ -42,6 +42,9 @@
     --max-width:   1200px;
     --gutter:      1.5rem;
     --ease:        cubic-bezier(0.2, 0.8, 0.2, 1);
+    
+    /* Tech background variables */
+    --tech-code-string: "import { execFile } from 'node:child_process'; import { randomBytes, randomUUID } from 'node:crypto'; import { unlink } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { promisify } from 'node:util'; import { Router } from 'express'; import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js'; const sessionCookie = 'bta_admin_session'; const sessionDurationMs = 8 * 60 * 60 * 1000; const loginWindowMs = 15 * 60 * 1000; const maxLoginAttempts = 10; const loginAttempts = new Map(); const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex')); const execFileAsync = promisify(execFile); function getCookie(request, name) { const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '=')); return entry ? entry.slice(name.length + 1) : null; } function checkOrigin(request, response, publicOrigin) { const origin = request.get('origin'); if (origin && origin !== publicOrigin) { response.status(403).json({ error: { code: 'INVALID_ORIGIN' } }); return false; } return true; } router.use((request, response, next) => { response.set('Cache-Control', 'no-store'); next(); }); router.post('/session', async (request, response) => { if (!checkOrigin(request, response, publicOrigin)) return; const attempt = getLoginAttempt(request.ip); if (attempt.count >= maxLoginAttempts) { return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' }); } attempt.count += 1; const result = await pool.query('SELECT id, email FROM admin_users'); const admin = result.rows[0]; const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash); });";
   }
 }
 
@@ -90,7 +93,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. LAYOUT
+   3. LAYOUT & TECH BACKGROUNDS
    -------------------------------------------------------------------------- */
 @layer layout {
   .container {
@@ -105,6 +108,42 @@
   .grid { display: grid; gap: 1.5rem; }
   .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Reusable Tech Background Engine */
+  .tech-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    padding: 1.5rem;
+    overflow: hidden;
+    /* The mask makes it fade out beautifully at the edges */
+    mask-image: radial-gradient(circle at top left, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at top left, black 20%, transparent 80%);
+  }
+
+  .tech-bg::before {
+    content: var(--tech-code-string);
+    display: block;
+    width: max-content; 
+    white-space: nowrap; 
+    
+    /* Uses a CSS variable for the shadow color so each section can be unique */
+    text-shadow: 
+      0 1.5rem 0 var(--code-color),
+      0 3rem 0 var(--code-color),
+      0 4.5rem 0 var(--code-color),
+      0 6rem 0 var(--code-color),
+      0 7.5rem 0 var(--code-color),
+      0 9rem 0 var(--code-color),
+      0 10.5rem 0 var(--code-color),
+      0 12rem 0 var(--code-color),
+      0 13.5rem 0 var(--code-color),
+      0 15rem 0 var(--code-color);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -123,43 +162,14 @@
     overflow: hidden;
   }
 
-    /* Background code effect filling the whole header */
-  .header__bg-code {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-    z-index: 0;
-    /* Changed to a subtle, glowing white/cyan */
-    color: rgba(255, 255, 255, 0.06); 
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    padding: 1.5rem;
-    overflow: hidden;
-    /* Added a gradient mask so it fades out beautifully */
+  /* Specific Header Tech Background */
+  .header .tech-bg {
+    --code-color: rgba(255, 255, 255, 0.06); /* Faint white/cyan */
+    color: var(--code-color);
     mask-image: linear-gradient(135deg, black 10%, transparent 80%);
     -webkit-mask-image: linear-gradient(135deg, black 10%, transparent 80%);
   }
 
-  /* The repeated code pattern */
-  .header__bg-code::before {
-    content: "import { execFile } from 'node:child_process'; import { randomBytes, randomUUID } from 'node:crypto'; import { unlink } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { promisify } from 'node:util'; import { Router } from 'express'; import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js'; const sessionCookie = 'bta_admin_session'; const sessionDurationMs = 8 * 60 * 60 * 1000; const loginWindowMs = 15 * 60 * 1000; const maxLoginAttempts = 10; const loginAttempts = new Map(); const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex')); const execFileAsync = promisify(execFile); function getCookie(request, name) { const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '=')); return entry ? entry.slice(name.length + 1) : null; } function checkOrigin(request, response, publicOrigin) { const origin = request.get('origin'); if (origin && origin !== publicOrigin) { response.status(403).json({ error: { code: 'INVALID_ORIGIN' } }); return false; } return true; } router.use((request, response, next) => { response.set('Cache-Control', 'no-store'); next(); }); router.post('/session', async (request, response) => { if (!checkOrigin(request, response, publicOrigin)) return; const attempt = getLoginAttempt(request.ip); if (attempt.count >= maxLoginAttempts) { return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' }); } attempt.count += 1; const result = await pool.query('SELECT id, email FROM admin_users'); const admin = result.rows[0]; const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash); });";
-    display: block;
-    width: max-content; 
-    white-space: nowrap; 
-    
-    /* Stack the lines downwards with the new subtle color */
-    text-shadow: 
-      0 1.5rem 0 rgba(255, 255, 255, 0.06),
-      0 3rem 0 rgba(255, 255, 255, 0.06),
-      0 4.5rem 0 rgba(255, 255, 255, 0.06),
-      0 6rem 0 rgba(255, 255, 255, 0.06),
-      0 7.5rem 0 rgba(255, 255, 255, 0.06),
-      0 9rem 0 rgba(255, 255, 255, 0.06),
-      0 10.5rem 0 rgba(255, 255, 255, 0.06),
-      0 12rem 0 rgba(255, 255, 255, 0.06),
-      0 13.5rem 0 rgba(255, 255, 255, 0.06);
-  }
   .header__inner {
     position: relative;
     z-index: 1;
@@ -167,7 +177,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 168px; /* Doubled from 84px */
+    min-height: 168px;
     padding-block: 1.5rem;
   }
 
@@ -175,7 +185,6 @@
   .brand { display: inline-flex; align-items: center; gap: 1.25rem; min-width: 0; color: #fff; }
   .brand:hover { color: #fff; }
 
-  /* Double the logo size */
   .brand__logo-wrap {
     width: 112px; 
     height: 112px; 
@@ -207,7 +216,7 @@
     margin-top: 0.2rem;
   }
 
-  /* ---------- Navigation (Scaled up) ---------- */
+  /* ---------- Navigation ---------- */
   .nav { display: flex; align-items: center; }
   .nav__links { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
   
@@ -254,7 +263,7 @@
     color: #fff; background: var(--navy); border-color: var(--navy); transform: translateY(-2px);
   }
 
-  /* ---------- Hero ---------- */
+  /* ---------- Hero (Body Tech Upgrade) ---------- */
   .hero {
     position: relative; overflow: hidden; padding-block: clamp(3.5rem, 7vw, 6rem);
     background: radial-gradient(60% 80% at 82% 18%, var(--gold-soft), transparent 60%),
@@ -262,6 +271,16 @@
                 linear-gradient(135deg, #f7f9fc 0%, #ffffff 54%, #f4f7fb 100%);
     border-bottom: 1px solid var(--border);
   }
+
+  /* Specific Hero Tech Background */
+  .hero .tech-bg {
+    --code-color: rgba(16, 43, 76, 0.04); /* Very faint navy */
+    color: var(--code-color);
+    /* Fade out mostly to the right, so text on left remains perfectly legible */
+    mask-image: linear-gradient(to right, black 0%, transparent 70%);
+    -webkit-mask-image: linear-gradient(to right, black 0%, transparent 70%);
+  }
+
   .hero::before {
     content: ""; position: absolute; right: -220px; bottom: -260px; width: 480px; height: 480px;
     border: 1px solid rgba(16, 43, 76, 0.08); border-radius: 50%;
@@ -389,9 +408,26 @@
   .direct__v { font-size: 0.95rem; font-weight: 600; color: var(--navy); }
   .sep { border: 0; border-top: 1px solid var(--border); margin: 1.25rem 0; }
 
-  /* ---------- Footer ---------- */
-  .footer { color: rgba(255, 255, 255, 0.75); background: #0b2039; border-top: 4px solid var(--gold); padding: 4rem 0 0; }
-  .footer__main { display: grid; grid-template-columns: minmax(260px, 1.6fr) 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+  /* ---------- Footer (Tech Upgrade) ---------- */
+  .footer {
+    position: relative;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.75);
+    background: #0b2039;
+    border-top: 4px solid var(--gold);
+    padding: 4rem 0 0;
+  }
+
+  /* Specific Footer Tech Background */
+  .footer .tech-bg {
+    --code-color: rgba(255, 255, 255, 0.03); /* Very faint white */
+    color: var(--code-color);
+    /* Fade out to the right so links stay highly readable */
+    mask-image: linear-gradient(to right, black 10%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to right, black 10%, transparent 80%);
+  }
+
+  .footer__main { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(260px, 1.6fr) 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
   
   .footer__brand { display: inline-flex; align-items: center; gap: 1rem; color: #fff; }
   .footer__brand:hover { color: #fff; }
@@ -412,6 +448,7 @@
   .footer__column a:hover { color: var(--gold); transform: translateX(3px); }
   
   .footer__bottom {
+    position: relative; z-index: 1;
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.13); padding-block: 1.25rem;
   }
