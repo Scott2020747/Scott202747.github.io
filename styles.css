@@ -123,40 +123,43 @@
     overflow: hidden;
   }
 
-  /* Background code effect filling the whole header */
+    /* Background code effect filling the whole header */
   .header__bg-code {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     pointer-events: none;
     z-index: 0;
-    color: rgba(6, 17, 31, 0.5); /* Darker blue tone */
+    /* Changed to a subtle, glowing white/cyan */
+    color: rgba(255, 255, 255, 0.06); 
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     line-height: 1.6;
-    padding: 1rem;
+    padding: 1.5rem;
     overflow: hidden;
+    /* Added a gradient mask so it fades out beautifully */
+    mask-image: linear-gradient(135deg, black 10%, transparent 80%);
+    -webkit-mask-image: linear-gradient(135deg, black 10%, transparent 80%);
   }
 
   /* The repeated code pattern */
   .header__bg-code::before {
     content: "import { execFile } from 'node:child_process'; import { randomBytes, randomUUID } from 'node:crypto'; import { unlink } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { promisify } from 'node:util'; import { Router } from 'express'; import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js'; const sessionCookie = 'bta_admin_session'; const sessionDurationMs = 8 * 60 * 60 * 1000; const loginWindowMs = 15 * 60 * 1000; const maxLoginAttempts = 10; const loginAttempts = new Map(); const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex')); const execFileAsync = promisify(execFile); function getCookie(request, name) { const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '=')); return entry ? entry.slice(name.length + 1) : null; } function checkOrigin(request, response, publicOrigin) { const origin = request.get('origin'); if (origin && origin !== publicOrigin) { response.status(403).json({ error: { code: 'INVALID_ORIGIN' } }); return false; } return true; } router.use((request, response, next) => { response.set('Cache-Control', 'no-store'); next(); }); router.post('/session', async (request, response) => { if (!checkOrigin(request, response, publicOrigin)) return; const attempt = getLoginAttempt(request.ip); if (attempt.count >= maxLoginAttempts) { return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' }); } attempt.count += 1; const result = await pool.query('SELECT id, email FROM admin_users'); const admin = result.rows[0]; const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash); });";
     display: block;
-    width: max-content; /* Allows text to flow off the screen in a straight line */
-    white-space: nowrap; /* Forces straight lines instead of wrapping */
+    width: max-content; 
+    white-space: nowrap; 
     
-    /* Duplicates the single line downwards to fill the background height */
+    /* Stack the lines downwards with the new subtle color */
     text-shadow: 
-      0 1.5rem 0 rgba(6, 17, 31, 0.5),
-      0 3rem 0 rgba(6, 17, 31, 0.5),
-      0 4.5rem 0 rgba(6, 17, 31, 0.5),
-      0 6rem 0 rgba(6, 17, 31, 0.5),
-      0 7.5rem 0 rgba(6, 17, 31, 0.5),
-      0 9rem 0 rgba(6, 17, 31, 0.5),
-      0 10.5rem 0 rgba(6, 17, 31, 0.5),
-      0 12rem 0 rgba(6, 17, 31, 0.5),
-      0 13.5rem 0 rgba(6, 17, 31, 0.5);
+      0 1.5rem 0 rgba(255, 255, 255, 0.06),
+      0 3rem 0 rgba(255, 255, 255, 0.06),
+      0 4.5rem 0 rgba(255, 255, 255, 0.06),
+      0 6rem 0 rgba(255, 255, 255, 0.06),
+      0 7.5rem 0 rgba(255, 255, 255, 0.06),
+      0 9rem 0 rgba(255, 255, 255, 0.06),
+      0 10.5rem 0 rgba(255, 255, 255, 0.06),
+      0 12rem 0 rgba(255, 255, 255, 0.06),
+      0 13.5rem 0 rgba(255, 255, 255, 0.06);
   }
-
   .header__inner {
     position: relative;
     z-index: 1;
