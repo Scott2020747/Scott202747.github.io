@@ -123,38 +123,41 @@
     overflow: hidden;
   }
 
-    /* Background code effect */
+  /* Background code effect filling the whole header */
   .header__bg-code {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     pointer-events: none;
     z-index: 0;
-    color: rgba(6, 17, 31, 0.45); /* Slightly darker blue */
+    color: rgba(6, 17, 31, 0.45); /* Darker blue tone */
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: clamp(0.6rem, 1vw, 0.85rem); /* Scales with screen size */
-    line-height: 1.4;
-    white-space: pre-wrap;
-    word-break: break-all;
+    font-size: 0.8rem;
+    line-height: 1.5;
     padding: 1rem;
-    /* Removed the fade-out mask so it covers the full width */
-    mask-image: none;
-    -webkit-mask-image: none;
+    overflow: hidden;
+    /* Smooth fade out towards the bottom so it blends */
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    display: flex;
+    align-items: flex-start;
   }
 
-  /* The Node.js Code Snippet */
+  /* The repeated code pattern */
   .header__bg-code::before {
-    content: "import { execFile } from 'node:child_process';\A import { randomBytes, randomUUID } from 'node:crypto';\A import { unlink } from 'node:fs/promises';\A import { tmpdir } from 'node:os';\A import { join } from 'node:path';\A import { promisify } from 'node:util';\A import { Router } from 'express';\A import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js';\A const sessionCookie = 'bta_admin_session';\A const sessionDurationMs = 8 * 60 * 60 * 1000;\A const loginWindowMs = 15 * 60 * 1000;\A const maxLoginAttempts = 10;\A const loginAttempts = new Map();\A const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex'));\A const execFileAsync = promisify(execFile);\A function getCookie(request, name) {\A   const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '='));\A   return entry ? entry.slice(name.length + 1) : null;\A }\A function checkOrigin(request, response, publicOrigin) {\A   const origin = request.get('origin');\A   if (origin && origin !== publicOrigin) {\A     response.status(403).json({ error: { code: 'INVALID_ORIGIN' } });\A     return false;\A   }\A   return true;\A }\A router.use((request, response, next) => {\A   response.set('Cache-Control', 'no-store');\A   next();\A });\A router.post('/session', async (request, response) => {\A   if (!checkOrigin(request, response, publicOrigin)) return;\A   const attempt = getLoginAttempt(request.ip);\A   if (attempt.count >= maxLoginAttempts) {\A     return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' });\A   }\A   attempt.count += 1;\A   const result = await pool.query('SELECT id, email FROM admin_users');\A   const admin = result.rows[0];\A   const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash);\A });";
+    content: "import { execFile } from 'node:child_process'; import { randomBytes, randomUUID } from 'node:crypto'; import { unlink } from 'node:fs/promises'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { promisify } from 'node:util'; import { Router } from 'express'; import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js'; const sessionCookie = 'bta_admin_session'; const sessionDurationMs = 8 * 60 * 60 * 1000; const loginWindowMs = 15 * 60 * 1000; const maxLoginAttempts = 10; const loginAttempts = new Map(); const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex')); const execFileAsync = promisify(execFile); function getCookie(request, name) { const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '=')); return entry ? entry.slice(name.length + 1) : null; } function checkOrigin(request, response, publicOrigin) { const origin = request.get('origin'); if (origin && origin !== publicOrigin) { response.status(403).json({ error: { code: 'INVALID_ORIGIN' } }); return false; } return true; } router.use((request, response, next) => { response.set('Cache-Control', 'no-store'); next(); }); router.post('/session', async (request, response) => { if (!checkOrigin(request, response, publicOrigin)) return; const attempt = getLoginAttempt(request.ip); if (attempt.count >= maxLoginAttempts) { return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' }); } attempt.count += 1; const result = await pool.query('SELECT id, email FROM admin_users'); const admin = result.rows[0]; const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash); });";
     display: block;
-    opacity: 0.9;
-    /* This ensures the text fills the entire box evenly */
-    text-align: justify; 
-  }
-
-  /* The Node.js Code Snippet */
-  .header__bg-code::before {
-    content: "import { execFile } from 'node:child_process';\A import { randomBytes, randomUUID } from 'node:crypto';\A import { unlink } from 'node:fs/promises';\A import { tmpdir } from 'node:os';\A import { join } from 'node:path';\A import { promisify } from 'node:util';\A import { Router } from 'express';\A import { createSessionToken, hashPassword, hashSessionToken, hashTicketToken, verifyPassword } from '../services/admin-auth.js';\A const sessionCookie = 'bta_admin_session';\A const sessionDurationMs = 8 * 60 * 60 * 1000;\A const loginWindowMs = 15 * 60 * 1000;\A const maxLoginAttempts = 10;\A const loginAttempts = new Map();\A const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex'));\A const execFileAsync = promisify(execFile);\A function getCookie(request, name) {\A   const entry = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(name + '='));\A   return entry ? entry.slice(name.length + 1) : null;\A }\A function checkOrigin(request, response, publicOrigin) {\A   const origin = request.get('origin');\A   if (origin && origin !== publicOrigin) {\A     response.status(403).json({ error: { code: 'INVALID_ORIGIN' } });\A     return false;\A   }\A   return true;\A }\A router.use((request, response, next) => {\A   response.set('Cache-Control', 'no-store');\A   next();\A });\A router.post('/session', async (request, response) => {\A   if (!checkOrigin(request, response, publicOrigin)) return;\A   const attempt = getLoginAttempt(request.ip);\A   if (attempt.count >= maxLoginAttempts) {\A     return response.status(429).json({ error: 'LOGIN_RATE_LIMITED' });\A   }\A   attempt.count += 1;\A   const result = await pool.query('SELECT id, email FROM admin_users');\A   const admin = result.rows[0];\A   const passwordMatches = await verifyPassword(password, admin?.password_hash || dummyPasswordHash);\A });";
-    display: block;
-    opacity: 0.8;
+    width: 100%;
+    word-break: break-all;
+    white-space: normal;
+    
+    /* Duplicate the text downwards to fill the height */
+    text-shadow: 
+      0 24px 0 rgba(6, 17, 31, 0.45),
+      0 48px 0 rgba(6, 17, 31, 0.45),
+      0 72px 0 rgba(6, 17, 31, 0.45),
+      0 96px 0 rgba(6, 17, 31, 0.45),
+      0 120px 0 rgba(6, 17, 31, 0.45),
+      0 144px 0 rgba(6, 17, 31, 0.45);
   }
 
   .header__inner {
